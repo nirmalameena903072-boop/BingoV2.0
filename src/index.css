@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================================================== */
+/* BINGO V 2.0 — Design Tokens                                         */
+/* Anti-AI system: flat carbon surfaces, crisp 1px structure, sharp 4px */
+/* corners, zero gradients, zero glass, zero pill buttons.              */
+/* ================================================================== */
+
+:root {
+  --bg-carbon: #0b0d10;
+  --bg-slate: #13171d;
+  --bg-slate-hover: #1a2029;
+  --border-grid: #232a35;
+  --text-crisp: #f4f7fa;
+  --accent-blue: #00a3ff;
+  --accent-green: #00e676;
+  --accent-red: #ff3b30;
+
+  --radius-sharp: 4px;
+  --ease-mech: cubic-bezier(0.2, 0, 0, 1);
+  --dur-snap: 90ms;
+
+  color-scheme: dark;
+  font-family: 'JetBrains Mono', monospace;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border-grid);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-carbon);
+  color: var(--text-crisp);
+  overscroll-behavior: none;
+}
+
+body {
+  /* Prevent long-press callouts / text selection in the game frame. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* Inputs/selects keep text selectable for usability. */
+input,
+textarea,
+select {
+  user-select: text;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* Typography helpers                                                  */
+/* ------------------------------------------------------------------ */
+
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scrollbars — thin, square, tactical                                 */
+/* ------------------------------------------------------------------ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-grid) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-grid);
+  border-radius: 0;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #2f3947;
+}
+
+/* ------------------------------------------------------------------ */
+/* Focus + selection                                                   */
+/* ------------------------------------------------------------------ */
+
+:focus-visible {
+  outline: 1px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(0, 163, 255, 0.28);
+  color: var(--text-crisp);
+}
+
+/* ------------------------------------------------------------------ */
+/* Mechanical press feedback (applied globally to interactive els)     */
+/* ------------------------------------------------------------------ */
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
